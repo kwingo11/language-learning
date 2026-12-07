@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <meta
+    name="description"
+    content="A Korean graded reader with folktales and K-drama-style stories."
+  />
+  <title>이야기길 | Korean Graded Reader</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" id="homeButton" aria-label="Go to homepage">
+      <span class="brand-mark">이</span>
+      <span>
+        <strong>이야기길</strong>
+        <small>Korean Graded Reader</small>
+      </span>
+    </a>
+
+    <div class="header-progress">
+      <span id="completedCount">0</span> stories completed
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Library screen -->
+    <section id="libraryView">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">READ · LISTEN · UNDERSTAND</p>
+          <h1>Learn Korean through stories.</h1>
+          <p class="hero-text">
+            Read familiar folktales and original K-drama-style scenes,
+            carefully adapted for your level.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <span class="hero-card-icon">💬</span>
+          <p>
+            Read first. Tap only the words you need. Meet them again in a new
+            story later.
+          </p>
+        </div>
+      </div>
+
+      <section class="filters" aria-label="Story filters">
+        <div class="filter-group">
+          <label for="genreFilter">Story type</label>
+          <select id="genreFilter">
+            <option value="all">All stories</option>
+            <option value="folktale">Korean folktales</option>
+            <option value="drama">K-drama style</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="levelFilter">Reading level</label>
+          <select id="levelFilter">
+            <option value="all">All levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="elementary">Elementary</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="high-intermediate">High intermediate</option>
+          </select>
+        </div>
+
+        <button class="secondary-button" id="resetFiltersButton">
+          Reset filters
+        </button>
+      </section>
+
+      <section class="story-library">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LIBRARY</p>
+            <h2>Choose a story</h2>
+          </div>
+          <p id="storyCount" class="story-count"></p>
+        </div>
+
+        <div id="storyGrid" class="story-grid"></div>
+      </section>
+
+      <section class="generator-panel">
+        <div>
+          <p class="eyebrow">ORIGINAL DRAMA SCENE</p>
+          <h2>Need one more episode?</h2>
+          <p>
+            Create a new short K-drama-style scene from our local story
+            generator. Choose your level, then start reading.
+          </p>
+        </div>
+
+        <div class="generator-actions">
+          <select id="generatorLevel" aria-label="Choose generated story level">
+            <option value="beginner">Beginner</option>
+            <option value="elementary" selected>Elementary</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="high-intermediate">High intermediate</option>
+          </select>
+
+          <button class="primary-button" id="generateStoryButton">
+            Generate a drama scene
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Reader screen -->
+    <section id="readerView" class="hidden">
+      <button class="back-button" id="backToLibraryButton">
+        ← Back to library
+      </button>
+
+      <div class="reader-layout">
+        <article class="reader-card">
+          <div class="reader-meta">
+            <span id="readerGenre" class="genre-label"></span>
+            <span id="readerLevel" class="level-label"></span>
+          </div>
+
+          <h1 id="readerTitleKo"></h1>
+          <p id="readerTitleEn" class="reader-subtitle"></p>
+
+          <div class="reader-toolbar">
+            <button id="speakStoryButton" class="tool-button">
+              🔊 Listen to story
+            </button>
+            <button id="toggleTranslationButton" class="tool-button">
+              Show English
+            </button>
+            <button id="increaseTextButton" class="tool-button" title="Increase text size">
+              A+
+            </button>
+            <button id="decreaseTextButton" class="tool-button" title="Decrease text size">
+              A−
+            </button>
+          </div>
+
+          <div class="reading-tip">
+            <strong>How to read:</strong> Try reading the sentence first. Tap a
+            highlighted word only if the meaning is stopping you from understanding.
+          </div>
+
+          <div id="storyText" class="story-text"></div>
+
+          <div id="translationBox" class="translation-box hidden">
+            <h3>English support</h3>
+            <div id="storyTranslation"></div>
+          </div>
+
+          <section class="vocabulary-section">
+            <h2>Words to notice</h2>
+            <p>
+              These are high-value words and expressions from this story.
+            </p>
+            <div id="vocabularyList" class="vocabulary-list"></div>
+          </section>
+
+          <section class="comprehension-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">CHECK YOUR UNDERSTANDING</p>
+                <h2>Comprehension check</h2>
+              </div>
+            </div>
+
+            <form id="quizForm"></form>
+
+            <button class="primary-button" id="checkAnswersButton">
+              Check answers
+            </button>
+
+            <div
+              id="quizFeedback"
+              class="quiz-feedback hidden"
+              aria-live="polite"
+            ></div>
+          </section>
+
+          <div class="reader-footer">
+            <button class="secondary-button" id="finishStoryButton">
+              Mark story as completed ✓
+            </button>
+            <button class="primary-button" id="nextStoryButton">
+              Choose another story
+            </button>
+          </div>
+        </article>
+
+        <aside class="glossary-panel">
+          <p class="eyebrow">WORD HELP</p>
+          <h2 id="glossWord">Tap a word</h2>
+          <p id="glossMeaning">
+            Highlighted words in the story will show a definition here.
+          </p>
+          <p id="glossNote" class="gloss-note"></p>
+          <button id="speakWordButton" class="tool-button hidden">
+            🔊 Hear word
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      이야기를 통해 배우는 한국어 · Learn through meaningful, comprehensible input.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
